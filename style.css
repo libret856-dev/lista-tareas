@@ -1,0 +1,215 @@
+/* === RESET BÁSICO === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* === FORMULARIO === */
+.form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#input-tarea {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#input-tarea:focus {
+  border-color: #667eea;
+}
+
+#btn-agregar {
+  width: 48px;
+  height: 48px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+}
+
+#btn-agregar:hover {
+  background: #5a6fd6;
+}
+
+#btn-agregar:active {
+  transform: scale(0.95);
+}
+
+/* === FILTROS === */
+.filtros {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+.filtro {
+  padding: 8px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 20px;
+  background: white;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.filtro:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.filtro.activo {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* === LISTA DE TAREAS === */
+#lista-tareas {
+  list-style: none;
+  margin-bottom: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+  animation: aparecer 0.3s ease;
+}
+
+.tarea:hover {
+  background: #f9f9ff;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tarea input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+.tarea .texto {
+  flex: 1;
+  font-size: 16px;
+  color: #333;
+}
+
+.tarea.completada .texto {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.tarea .btn-eliminar {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: transform 0.2s;
+  line-height: 1;
+}
+
+.tarea .btn-eliminar:hover {
+  color: #c0392b;
+  transform: scale(1.2);
+}
+
+/* === PIE === */
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 2px solid #f0f0f0;
+  font-size: 14px;
+  color: #888;
+}
+
+#btn-limpiar {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+#btn-limpiar:hover {
+  color: #c0392b;
+  text-decoration: underline;
+}
+
+/* === OCULTAR TAREAS SEGÚN FILTRO === */
+.tarea.oculta {
+  display: none;
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 400px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .filtros {
+    flex-wrap: wrap;
+  }
+}

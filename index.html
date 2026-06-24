@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Lista de Tareas</h1>
+
+    <!-- Formulario para agregar tarea -->
+    <div class="form">
+      <input type="text" id="input-tarea" placeholder="Escribe una tarea..." autofocus>
+      <button id="btn-agregar">+</button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <button class="filtro activo" data-filtro="todas">Todas</button>
+      <button class="filtro" data-filtro="activas">Activas</button>
+      <button class="filtro" data-filtro="completadas">Completadas</button>
+    </div>
+
+    <!-- Lista de tareas -->
+    <ul id="lista-tareas"></ul>
+
+    <!-- Pie con contador y botón de limpiar -->
+    <div class="pie">
+      <span id="contador">0 tareas pendientes</span>
+      <button id="btn-limpiar">Eliminar completadas</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
